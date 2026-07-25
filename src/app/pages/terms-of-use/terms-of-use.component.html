@@ -1,10 +1,10 @@
 <section class="tm-section" *transloco="let t">
     <div class="px-4 sm:px-8">
         <div class="tm-container tm-container-2xs">
-            <div class="tm-section-header">{{ t('page.terms-of-use.header') }}</div>
+            <div class="tm-section-header">{{ t('page.terms-of-use.title') }}</div>
             <ng-container *ngFor="let content of t('page.terms-of-use.content')">
-                <p *ngIf="content.type === 'paragraph'" class="tm-section-p">{{ content.text }}</p>
-                <h2 *ngIf="content.type === 'subheader'" class="tm-section-subheader">{{ content.text }}</h2>
+                <p *ngIf="content.type === 'paragraph'" class="tm-section-p" [innerHtml]="content.value"></p>
+                <h2 *ngIf="content.type === 'subtitle'" class="tm-section-subheader">{{ content.value }}</h2>
             </ng-container>
         </div>
     </div>

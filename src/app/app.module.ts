@@ -27,6 +27,7 @@ import { PtsdAuthRequestComponent } from './pages/ptsd-auth-request/ptsd-auth-re
 import { PtsdAuthVerifyComponent } from './pages/ptsd-auth-verify/ptsd-auth-verify.component';
 import { PtsdPaymentComponent } from './pages/ptsd-payment/ptsd-payment.component';
 import { PtsdTestCompleteComponent } from './pages/ptsd-test-complete/ptsd-test-complete.component';
+import { PricingComponent } from './pages/pricing/pricing.component';
 
 
 @NgModule({
@@ -43,6 +44,7 @@ import { PtsdTestCompleteComponent } from './pages/ptsd-test-complete/ptsd-test-
     PtsdTestFablesStartComponent,
     PtsdTestFablesComponent,
     PrivacyPolicyComponent,
+    PricingComponent,
     NotFoundComponent,
     TermsOfUseComponent,
     AboutComponent,
@@ -50,7 +52,7 @@ import { PtsdTestCompleteComponent } from './pages/ptsd-test-complete/ptsd-test-
     PtsdAuthVerifyComponent,
     PtsdPaymentComponent,
     PaymentReturnComponent,
-    PtsdTestCompleteComponent
+    PtsdTestCompleteComponent,
   ],
   imports: [
     BrowserModule,

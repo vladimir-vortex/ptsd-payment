@@ -1,0 +1,35 @@
+<section class="tm-section" *transloco="let t">
+    <div class="px-4 sm:px-8">
+        <div class="tm-container tm-container-2xs">
+            <div class="tm-section-header tm-section-header-lg">{{ 'page.pricing.header' | transloco }}</div>
+            <div class="flex flex-col gap-4 md:gap-8 mt-8">
+                <ng-container *ngFor="let service of t('page.pricing.services')">
+                    <div class="tm-container tm-container-2xs">
+                        <div
+                            class="flex flex-col items-center py-12 pt-8 px-6 sm:px-8 md:px-10 bg-[var(--color-background)] rounded-[5px] shadow-[0px_5px_15px_rgba(183,183,183,0.15)] max-w-[480px] mx-auto">
+                            <h2 class="tm-section-header text-center">{{ service.title }}</h2>
+                            <div class="tm-section-p text-center mt-4">
+                                <ng-container *ngFor="let content of service.description">
+                                    <p *ngIf="content.type === 'paragraph'" class="tm-section-p" [innerHtml]="content.value"></p>
+                                </ng-container>
+                            </div>
+                            <p class="tm-section-header text-center text-3xl mt-8">{{ service.price }}</p>
+                        </div>
+                    </div>
+                </ng-container>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .tm-section-header + .tm-section-p {
+        margin-top: 32px;
+    }
+    .tm-section-p + .tm-section-p {
+        margin-top: 16px;
+    }
+    .tm-section-subheader + .tm-section-p, .tm-section-p + .tm-section-subheader {
+        margin-top: 32px;
+    }
+</style>

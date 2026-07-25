@@ -21,6 +21,7 @@ import { PtsdAuthVerifyComponent } from './pages/ptsd-auth-verify/ptsd-auth-veri
 import { PtsdPaymentComponent } from './pages/ptsd-payment/ptsd-payment.component';
 import { LangRedirectComponent } from './lang/lang-redirect.component';
 import { PtsdTestCompleteComponent } from './pages/ptsd-test-complete/ptsd-test-complete.component';
+import { PricingComponent } from './pages/pricing/pricing.component';
 
 const routes: Routes = [
   // Роуты без языка
@@ -77,6 +78,7 @@ const routes: Routes = [
       { path: 'complete', component: PtsdTestCompleteComponent },
     ]
   },
+  { path: ':lang/pricing', component: PricingComponent, resolve: [LangGuard] },
   { path: ':lang/terms-of-use', component: TermsOfUseComponent, resolve: [LangGuard] },
   { path: ':lang/privacy-policy', component: PrivacyPolicyComponent, resolve: [LangGuard] },
   { path: ':lang/author', component: AuthorComponent, resolve: [LangGuard] },
