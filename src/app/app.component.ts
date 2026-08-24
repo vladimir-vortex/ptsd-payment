@@ -7,6 +7,12 @@ import { SidenavService } from 'src/app/services/sidenav.service';
 import { MatDialog } from '@angular/material/dialog';
 import { CookieDialodComponent } from './shared/components/cookie-dialod/cookie-dialod.component';
 
+declare let gtag: Function;
+declare let fbq: Function;
+declare global {
+  interface Window { dataLayer: any[]; }
+}
+
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
@@ -26,12 +32,12 @@ export class AppComponent implements OnInit {
     private translocoService: TranslocoService,
     private sidenavService: SidenavService,
     private dialog: MatDialog,
-
   ) {
-    router.events.subscribe((evt) => { // will trigger each time there's a route change.
-      if(evt instanceof NavigationEnd) {
+    router.events.subscribe((evt) => {
+      if (evt instanceof NavigationEnd) {
         this.url = evt.url;
         this.sidenav.close();
+        this.trackPageView(evt.urlAfterRedirects);
       }
     });
   }
@@ -49,24 +55,19 @@ export class AppComponent implements OnInit {
     this.sidenavService.setSidenav(this.sidenav);
     const expiredCookieStr = localStorage.getItem('acept_cookie');
     const expiredCookie = parseInt(expiredCookieStr || '0');
-    if(expiredCookie < Date.now()) {
+    if (expiredCookie < Date.now()) {
       this.openDialog();
     }
   }
 
   closeSidenav() {
     this.sidenav.close();
-
   }
 
-  openDialog() {    
+  openDialog() {
     const dialogRef = this.dialog.open(CookieDialodComponent, {
       panelClass: 'tm-dialog-container',
       maxWidth: '640px',
-      // width: '100%',
-      // position: { bottom: '32px' },
-      // hasBackdrop: false,
-      // panelClass: 'w-full',
     });
 
     dialogRef.afterClosed().subscribe((confirmed: boolean) => {
@@ -74,7 +75,31 @@ export class AppComponent implements OnInit {
         localStorage.setItem('acept_cookie', Math.floor(Date.now() + 1000 * 60 * 60 * 24 * 365).toString());
       }
     });
+  }
 
-  };
+  private hasConsent(): boolean {
+    const expiredCookieStr = localStorage.getItem('acept_cookie');
+    const expiredCookie = parseInt(expiredCookieStr || '0');
+    return expiredCookie >= Date.now();
+  }
 
+  private trackPageView(path: string) {
+    if (!this.hasConsent()) {
+      return;
+    }
+
+    if (typeof gtag !== 'undefined') {
+      gtag('config', 'G-PGC5PXP8HW', { page_path: path });
+    }
+
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: 'page_view',
+      page_path: path,
+    });
+
+    if (typeof fbq !== 'undefined') {
+      fbq('track', 'PageView');
+    }
+  }
 }
