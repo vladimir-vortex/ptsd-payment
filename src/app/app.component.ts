@@ -87,17 +87,25 @@ export class AppComponent implements OnInit {
     if (!this.hasConsent()) {
       return;
     }
-
+  
+    const pageUrl = window.location.origin + path;
+  
     if (typeof gtag !== 'undefined') {
-      gtag('config', 'G-PGC5PXP8HW', { page_path: path });
+      gtag('event', 'page_view', {
+        page_title: document.title,
+        page_location: pageUrl,
+        page_path: path,
+      });
     }
-
+  
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({
       event: 'page_view',
+      page_title: document.title,
       page_path: path,
+      page_location: pageUrl,
     });
-
+  
     if (typeof fbq !== 'undefined') {
       fbq('track', 'PageView');
     }
