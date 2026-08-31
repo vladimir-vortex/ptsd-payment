@@ -829,6 +829,29 @@
                 }
             ]
         },
+        "pricing": {
+            "header": "Ceny usług",
+            "services": [
+                {
+                    "title": "Test online na objawy PTSD u dzieci",
+                    "description": [
+                        {
+                            "type": "paragraph",
+                            "value": "Test online ma na celu wykrycie objawów PTSD u dzieci w wieku przedszkolnym, wczesnoszkolnym oraz szkolnym."
+                        },
+                        {
+                            "type": "paragraph",
+                            "value": "Orientacyjny czas trwania testu: 20 minut."
+                        },
+                        {
+                            "type": "paragraph",
+                            "value": "Koszt jednorazowego testu:"
+                        }
+                    ],
+                    "price": "139 UAH"
+                }
+            ]
+        },
         "not-found": {
             "header": "Strona nie znaleziona",
             "text": "Ups! Coś poszło nie tak",

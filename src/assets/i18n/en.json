@@ -1008,6 +1008,29 @@
                 }
             ]
         },
+        "pricing": {
+            "header": "Service Prices",
+            "services": [
+                {
+                    "title": "Online PTSD Symptoms Test for Children",
+                    "description": [
+                        {
+                            "type": "paragraph",
+                            "value": "The online test is designed to identify signs of PTSD in preschool, primary school, and secondary school-aged children."
+                        },
+                        {
+                            "type": "paragraph",
+                            "value": "Estimated testing time: 20 minutes."
+                        },
+                        {
+                            "type": "paragraph",
+                            "value": "Cost of a single test:"
+                        }
+                    ],
+                    "price": "139 UAH"
+                }
+            ]
+        },
         "not-found": {
             "header": "Page not found",
             "text": "oops, something went wrong",
