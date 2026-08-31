@@ -61,6 +61,8 @@ export class PtsdTestResultComponent implements OnInit {
   textLusher: number | null = null;
   textFables: number | null = null;
 
+  showRecommendations = false;
+
   emailFormControl = new FormControl({ value: '', disabled: this.isSending || this.isSend }, [
     Validators.required,
     Validators.email,
@@ -80,6 +82,7 @@ export class PtsdTestResultComponent implements OnInit {
             if (response.body?.child?.param_1 > 0.6) {
               this.textResults.push(1);
             } else {
+              this.showRecommendations = true;
               if (response.body?.child?.param_2 > 0.1) this.textResults.push(2);
               if (response.body?.child?.param_3 > 0.1) this.textResults.push(3);
               if (response.body?.child?.param_4 > 0.1) this.textResults.push(4);
@@ -88,6 +91,7 @@ export class PtsdTestResultComponent implements OnInit {
 
           if (response.body?.lusher?.hasOwnProperty('score') && response.body?.lusher?.score != null) {
             const score = response.body.lusher.score;
+            if (score >= 3) this.showRecommendations = true;
             if (score < 3) this.textLusher = 1;
             else if (score < 6) this.textLusher = 2;
             else if (score < 9) this.textLusher = 3;
@@ -96,6 +100,7 @@ export class PtsdTestResultComponent implements OnInit {
 
           if (response.body?.fables?.hasOwnProperty('score') && response.body?.fables?.score != null) {
             const score = response.body.fables.score;
+            if (score <= 0.8) this.showRecommendations = true;
             if (score > 0.8) this.textFables = 1;
             else if (score > 0.7) this.textFables = 2;
             else if (score > 0.55) this.textFables = 3;

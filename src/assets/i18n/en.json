@@ -91,11 +91,14 @@
                 "2": "EN Задовільний емоційний стан",
                 "3": "EN Емоційний стан дитини незадовільний – потрібна допомога психолога, педагога",
                 "4": "EN Дитина перебуває у кризовому стані, потрібна допомога спеціалістів (психолога, психотерапевта)"
-            }
+            },
+            "subtitle4": "Recommendations",
+            "recommendation": "We recommend consulting with our psychologist."
         },
         "test-start": {
             "intro-header": "Shall we begin?",
             "intro-text": "Please start the test well-rested and with minimal distractions.",
+            "warning": "Testing a child must always take place in the presence and under the supervision of an adult.",
             "header": "PTSD test",
             "description-1": "Тест призначений для дітей віком від 5 до 12 років",
             "description-2": "Тест є допоміжною методикою для виявлення проявів ПТСР у дітей",

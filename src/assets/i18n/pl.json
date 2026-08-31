@@ -29,11 +29,14 @@
                 "2": "PL Задовільний емоційний стан",
                 "3": "PL Емоційний стан дитини незадовільний – потрібна допомога психолога, педагога",
                 "4": "PL Дитина перебуває у кризовому стані, потрібна допомога спеціалістів (психолога, психотерапевта)"
-            }
+            },
+            "subtitle4": "Zalecenia",
+            "recommendation": "Zalecamy skorzystanie z konsultacji z naszym psychologiem."
         },
         "test-start": {
             "intro-header": "Powinniśmy zaczynać?",
             "intro-text": "Rozpocznij test wypoczęty i nie rozpraszaj się niczym.",
+            "warning": "Testowanie dziecka musi bezwzględnie odbywać się w obecności i pod opieką osoby dorosłej.",
             "header": "Test na zespół stresu pourazowego",
             "description-1": "Badanie przeznaczone jest dla dzieci w wieku od 5 do 12 lat",
             "description-2": "Test jest techniką pomocniczą służącą identyfikacji przejawów PTSD u dzieci",
