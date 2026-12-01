@@ -10,6 +10,8 @@
   },
   "private": true,
   "dependencies": {
+    "@amplitude/analytics-browser": "^2.50.1",
+    "@amplitude/plugin-session-replay-browser": "^1.38.2",
     "@angular/animations": "^14.2.0",
     "@angular/cdk": "^13.0.0",
     "@angular/common": "^14.2.0",

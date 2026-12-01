@@ -91,20 +91,20 @@ export class PtsdTestResultComponent implements OnInit {
 
           if (response.body?.lusher?.hasOwnProperty('score') && response.body?.lusher?.score != null) {
             const score = response.body.lusher.score;
-            if (score >= 3) this.showRecommendations = true;
             if (score < 3) this.textLusher = 1;
             else if (score < 6) this.textLusher = 2;
             else if (score < 9) this.textLusher = 3;
             else this.textLusher = 4;
+            if (this.textLusher > 1) this.showRecommendations = true;
           }
 
           if (response.body?.fables?.hasOwnProperty('score') && response.body?.fables?.score != null) {
             const score = response.body.fables.score;
-            if (score <= 0.8) this.showRecommendations = true;
             if (score > 0.8) this.textFables = 1;
             else if (score > 0.7) this.textFables = 2;
             else if (score > 0.55) this.textFables = 3;
             else this.textFables = 4;
+            if (this.textFables > 1) this.showRecommendations = true;
           }
         }
 
